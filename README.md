@@ -1,5 +1,12 @@
 # IIOU — Personal IOUs for Pioneers
 
+## App documentation · 14 November 2026
+
+[Privacy Policy](privacy.html) · [Terms of Service](terms.html)
+
+The privacy notice covers bilateral IOU records and Test-Pi payment audits. The optional support payment is separate from recorded agreements.
+
+
 ## Prepared persistence correction — 27 October 2026
 
 Testnet correction based on upstream
@@ -63,7 +70,7 @@ Simulator-created records are marked with `testMode: true`. They remain availabl
 - Pi SDK v2, Testnet sandbox mode
 - Pi Authentication only
 - Access tokens are verified server-side with `GET /v2/me`
-- Optional 0.1 Pi Testnet support payment uses the standard U2A approve/complete handshake
+- Optional 0.1 Test-Pi support payment uses the standard U2A approve/complete handshake
 - Payment ownership, direction, network, amount, memo, metadata, txid and final verification flags are checked server-side
 - U2A completion is treated as successful only after Pi reports both `developer_completed` and `transaction_verified`
 - Payment callbacks are idempotent: completed payments are recorded once and repeated callbacks return the same verified result
