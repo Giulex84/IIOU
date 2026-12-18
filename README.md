@@ -70,7 +70,7 @@ Simulator-created records are marked with `testMode: true`. They remain availabl
 - Pi SDK v2, Testnet sandbox mode
 - Pi Authentication only
 - Access tokens are verified server-side with `GET /v2/me`
-- Optional 0.1 Test-Pi support payment uses the standard U2A approve/complete handshake
+- Optional 1 Test-Pi support payment (`priceVersion: 2`) uses the standard U2A approve/complete handshake. The former 0.1 Test-Pi price is accepted only for previously approved, submitted, or completed payments.
 - Payment ownership, direction, network, amount, memo, metadata, txid and final verification flags are checked server-side
 - U2A completion is treated as successful only after Pi reports both `developer_completed` and `transaction_verified`
 - Payment callbacks are idempotent: completed payments are recorded once and repeated callbacks return the same verified result
