@@ -51,3 +51,27 @@ test('atomic batch rejects malformed index before writing any share',()=>isolate
  assert.equal(Object.keys(db.db).filter(k=>k.startsWith('iiou:split-operation:')).length,0);
 }));
 test('precision validation',async()=>{const {piUnits,equalShares}=await import('../lib/agreement-access.js');assert.throws(()=>piUnits('1.00000001'));assert.throws(()=>equalShares('0.0000001',3));assert.deepEqual(equalShares('0.0000003',3),[1e-7,1e-7,1e-7]);});
+
+test('split form recovers the original committed receipt after response loss and throttled retry',()=>isolated(async(db)=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ const lines=html.split('\n'),line=prefix=>{const source=lines.find(l=>l.startsWith(prefix));assert.ok(source,prefix);return source};
+ const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:'',classList:{add(){}},reset(){}});return nodes.get(id)};
+ $('splitTitle').value='Bills';$('splitRows').value='Bob 3.3333334\nCarol 3.3333333\nDiana 3.3333333';$('splitFrequency').value='none';
+ const requests=[],receipts=[],messages=[];let serial=0;
+ const ctx={$,headers:()=>({}),crypto:{randomUUID:()=>`fixture-form-uuid-${++serial}`},msg:(message)=>messages.push(message),fmt:String,showSplitLinks:()=>{},load:async()=>{},
+  fetch:async(url,opt)=>{
+   assert.equal(url,'/api/splits');const body=JSON.parse(opt.body);requests.push(body);
+   if(requests.length===2)return {ok:false,status:429,json:async()=>({error:'Too many requests'})};
+   const r=await invoke('splits','Alice',body);assert.equal(r.statusCode,201,JSON.stringify(r.data));receipts.push(r.data);
+   if(requests.length===1)throw Error('Connection lost after server committed');
+   return {ok:true,status:201,json:async()=>r.data};
+  }};
+ vm.runInNewContext([line('async function api('),line('function parseSplitRows('),'let splitOperation=null;',line("$('splitForm').onsubmit=")].join('\n'),ctx);
+ const submit={};const send=()=>$('splitForm').onsubmit({preventDefault(){},submitter:submit});
+ await send();await send();await send();
+ assert.equal(requests.length,3);assert.equal(new Set(requests.map(r=>r.operationId)).size,1,'operation ID must survive both failures');
+ assert.deepEqual(receipts[1],receipts[0],'retry must return the original persisted receipt');
+ assert.equal(Object.keys(db.db).filter(k=>k.startsWith('iiou:iou:')).length,3,'no duplicate private shares');
+ assert.ok(messages.some(m=>m.includes('Split created:')));assert.equal(submit.disabled,false);
+}));
