@@ -3771,6 +3771,114 @@ window.APP_TRANSLATIONS={
     "id": "Pembayaran belum dimulai. Referensi pembayaran belum diterima.",
     "pcm": "Payment never start. We no receive payment reference."
   },
+  "Recording or confirming a repayment in IIOU does not transfer funds. Continue only if the actual repayment happened outside IIOU.": {
+    "it": "Registrare o confermare un rimborso in IIOU non trasferisce fondi. Continua solo se il rimborso effettivo è avvenuto fuori da IIOU.",
+    "zh-CN": "在 IIOU 中记录或确认还款不会转移资金。仅在 IIOU 之外已实际还款时继续。",
+    "ar": "تسجيل أو تأكيد السداد في IIOU لا يحوّل الأموال. تابع فقط إذا تم السداد فعلاً خارج IIOU.",
+    "vi": "Ghi nhận hoặc xác nhận khoản hoàn trả trong IIOU không chuyển tiền. Chỉ tiếp tục nếu việc hoàn trả thực tế đã diễn ra bên ngoài IIOU.",
+    "ko": "IIOU에서 상환을 기록하거나 확인해도 자금은 이체되지 않습니다. 실제 상환이 IIOU 외부에서 이루어진 경우에만 계속하세요.",
+    "id": "Mencatat atau mengonfirmasi pembayaran kembali di IIOU tidak mentransfer dana. Lanjutkan hanya jika pembayaran benar-benar dilakukan di luar IIOU.",
+    "pcm": "Recording or confirming repayment for IIOU no dey transfer money. Continue only if dem really repay outside IIOU."
+  },
+  "Share disputed": {
+    "it": "Quota contestata",
+    "zh-CN": "份额有争议",
+    "ar": "حصة متنازع عليها",
+    "vi": "Phần chia đang tranh chấp",
+    "ko": "분담금 이의 제기됨",
+    "id": "Bagian disengketakan",
+    "pcm": "Dem dispute this share"
+  },
+  "Dispute share": {
+    "it": "Contesta quota",
+    "zh-CN": "对份额提出异议",
+    "ar": "الاعتراض على الحصة",
+    "vi": "Tranh chấp phần chia",
+    "ko": "분담금 이의 제기",
+    "id": "Sengketakan bagian",
+    "pcm": "Dispute this share"
+  },
+  "Reminder agreement": {
+    "it": "Consenso ai promemoria",
+    "zh-CN": "提醒协议",
+    "ar": "الموافقة على التذكيرات",
+    "vi": "Thỏa thuận nhắc nhở",
+    "ko": "알림 동의",
+    "id": "Persetujuan pengingat",
+    "pcm": "Reminder agreement"
+  },
+  "Both participants have agreed.": {
+    "it": "Entrambi i partecipanti hanno acconsentito.",
+    "zh-CN": "双方均已同意。",
+    "ar": "وافق كلا المشاركين.",
+    "vi": "Cả hai người đã đồng ý.",
+    "ko": "두 참여자가 모두 동의했습니다.",
+    "id": "Kedua peserta telah setuju.",
+    "pcm": "Both people don agree."
+  },
+  "Reminders are off until both participants agree.": {
+    "it": "I promemoria sono disattivati finché entrambi non acconsentono.",
+    "zh-CN": "双方同意前提醒处于关闭状态。",
+    "ar": "التذكيرات معطلة حتى يوافق الطرفان.",
+    "vi": "Tính năng nhắc nhở tắt cho đến khi cả hai đồng ý.",
+    "ko": "두 참여자가 동의할 때까지 알림이 꺼져 있습니다.",
+    "id": "Pengingat dinonaktifkan sampai kedua peserta setuju.",
+    "pcm": "Reminder dey off until both people agree."
+  },
+  "Withdraw reminder consent": {
+    "it": "Revoca consenso ai promemoria",
+    "zh-CN": "撤回提醒同意",
+    "ar": "سحب الموافقة على التذكيرات",
+    "vi": "Rút lại đồng ý nhắc nhở",
+    "ko": "알림 동의 철회",
+    "id": "Tarik persetujuan pengingat",
+    "pcm": "Withdraw reminder consent"
+  },
+  "Agree to private reminders": {
+    "it": "Acconsenti ai promemoria privati",
+    "zh-CN": "同意私人提醒",
+    "ar": "الموافقة على التذكيرات الخاصة",
+    "vi": "Đồng ý nhắc nhở riêng tư",
+    "ko": "비공개 알림 동의",
+    "id": "Setujui pengingat pribadi",
+    "pcm": "Agree to private reminders"
+  },
+  "Reuse an invited group (optional)": {
+    "it": "Riutilizza un gruppo invitato (facoltativo)",
+    "zh-CN": "重新使用受邀小组（可选）",
+    "ar": "إعادة استخدام مجموعة مدعوة (اختياري)",
+    "vi": "Dùng lại nhóm đã mời (tùy chọn)",
+    "ko": "초대 그룹 재사용(선택 사항)",
+    "id": "Gunakan kembali grup undangan (opsional)",
+    "pcm": "Reuse invited group (optional)"
+  },
+  "New group": {
+    "it": "Nuovo gruppo",
+    "zh-CN": "新小组",
+    "ar": "مجموعة جديدة",
+    "vi": "Nhóm mới",
+    "ko": "새 그룹",
+    "id": "Grup baru",
+    "pcm": "New group"
+  },
+  "Equal split total (optional)": {
+    "it": "Totale da dividere in parti uguali (facoltativo)",
+    "zh-CN": "平均分摊总额（可选）",
+    "ar": "إجمالي التقسيم بالتساوي (اختياري)",
+    "vi": "Tổng chia đều (tùy chọn)",
+    "ko": "균등 분할 총액(선택 사항)",
+    "id": "Total pembagian rata (opsional)",
+    "pcm": "Equal split total (optional)"
+  },
+  "Repeat after each share is settled": {
+    "it": "Ripeti dopo la conferma di ogni quota",
+    "zh-CN": "每份结清后重复",
+    "ar": "التكرار بعد تسوية كل حصة",
+    "vi": "Lặp lại khi từng phần được tất toán",
+    "ko": "각 분담금 정산 후 반복",
+    "id": "Ulangi setelah setiap bagian dilunasi",
+    "pcm": "Repeat after each share don settle"
+  },
   "← Back to IIOU": {
     "it": "← Torna a IIOU",
     "zh-CN": "← 返回 IIOU",

@@ -1,6 +1,7 @@
 import { verifyPiUser, apiError } from '../lib/pi.js';
 import { rememberUser, claimPendingIous, listIousFor } from '../lib/store.js';
 import { safeRecordMetric } from '../lib/metrics.js';
+import { participant } from '../lib/agreement-access.js';
 import { publicIou } from './ious.js';
 
 export default async function handler(req, res) {
@@ -20,7 +21,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       user: { uid: user.uid, username: user.username },
-      ious: items.filter(i => !i.testMode).map(i => publicIou(i, user))
+      ious: items.filter(i => !i.testMode&&participant(i,user)).map(i => publicIou(i, user))
     });
   } catch (error) {
     return apiError(res, error);
