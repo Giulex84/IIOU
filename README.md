@@ -41,7 +41,7 @@ Alternative terminal states are `declined`, `cancelled`, and `closed_by_agreemen
 
 IIOU also supports a two-step **partial settlement record** while an IOU is accepted: the debtor can claim a partial payment, but it only counts toward the confirmed paid total after the creditor confirms it. Rejected partial claims remain in the activity history.
 
-IIOU 2.5 Testnet also supports one-time, weekly and monthly agreements, suggested installment plans and private reminders limited to once every 72 hours. A recurring cycle is generated only after the current agreement is mutually settled. These application records do not custody or transfer Test-Pi between participants.
+IIOU 2.5 Testnet also supports one-time, weekly and monthly agreements, suggested installment plans and private reminders requiring both participants’ revocable consent and limited to once every 72 hours. A recurring cycle is generated only after the current agreement is mutually settled. These application records do not custody or transfer Test-Pi between participants.
 
 ## Shared requests and group splits
 
@@ -131,3 +131,7 @@ This repository is for the **IIOU Testnet app**. A separate Pi Mainnet applicati
 ## Minimal analytics release
 
 New Testnet analytics collection is disabled at the telemetry boundary. Existing historical data is preserved under the existing retention policy. Gameplay persistence, security controls and payment test receipts are unchanged.
+
+## Pi Next midpoint candidate (Testnet only)
+
+See [group split verification and demonstration](GROUP_SPLITS.md). This candidate changes no Pi payment flow, wallet, or Mainnet environment.
